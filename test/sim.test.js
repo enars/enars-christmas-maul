@@ -98,10 +98,10 @@ test('creeps of every seat visit their checkpoints in order and never enter a wa
   assert.equal(world.lives, 14);
 });
 
-test('creeps in a group keep apart', () => {
+test('a spawn walks as one stack, as in the original, so splash hits all of it', () => {
   const { game, world } = setup({ waves: [wave({ countPerSpawn: 20 })] });
   for (let i = 0; i < 20 * 40; i++) game.step();
-  assert.equal(new Set(world.creeps.map((c) => `${c.x.toFixed(2)},${c.y.toFixed(2)}`)).size, 40);
+  assert.equal(new Set(world.creeps.map((c) => `${c.x.toFixed(2)},${c.y.toFixed(2)}`)).size, 2);
 });
 
 test('mazing lengthens the walk, and creeps use one-cell gaps without entering towers', () => {
@@ -344,10 +344,10 @@ test('clearing the last wave wins, and waves follow the original delays', () => 
 
 test('same seed and commands give the same game; another seed differs', () => {
   const play = (seed) => {
-    const { game } = setup({ seats: [0, 1, 2], seed, rules: { firstWaveDelay: 5 } });
+    const { game } = setup({ seats: [0, 1, 2], seed, waves: [wave({ hp: 1000 })], rules: { firstWaveDelay: 15 } });
     const log = [];
     for (let i = 0; i < 20 * 60; i++) {
-      if (i % 40 === 0) game.build(RED, 'flame-dancer', 26 + (i / 40) % 9 * 2, 40 + 4 * Math.floor(i / 360));
+      if (i % 40 === 0) game.build(RED, 'flare-tower', 26 + (i / 40) % 9 * 2, 40 + 4 * Math.floor(i / 360));
       game.step();
       log.push(game.drainEvents(), i % 50 ? null : game.snapshot());
     }
@@ -381,4 +381,40 @@ test('upgrading replaces the tower in place, holds fire until finished, and stop
   for (let i = 0; i < 3; i++) { game.upgrade(RED, id); run(game, saw('ready')); }
   assert.equal(tower.def.id, 'flame-staff');
   assert.deepEqual(game.upgrade(RED, id), { ok: false, code: 'max-level' });
+});
+
+test('one basic splash shot damages every creep of a stack', () => {
+  const { game, world } = setup({ waves: [wave({ countPerSpawn: 20, hp: 1000 })], rules: { firstWaveDelay: 6 } });
+  game.build(RED, 'flare-tower', 34, 36);
+  run(game, saw('hit'));
+  assert.equal(world.creeps.filter((c) => c.hp < 1000).length, 20);
+});
+
+test('skipping the wait starts the next wave at once and does nothing during a wave', () => {
+  const { game } = setup({ rules: { firstWaveDelay: 60 } });
+  game.skip();
+  game.step();
+  assert.deepEqual([game.phase, game.snapshot().state.wave], ['wave', 1]);
+  game.skip();
+  game.step();
+  assert.equal(game.snapshot().state.wave, 1);
+});
+
+test('special waves: one scaled boss per lane, straight-flying air, and armored creeps that shrug off pierce', () => {
+  const data = loadGameData();
+  const spawned = (n, seats) => {
+    const { game, world } = setup({ seats, waves: [data.waves[n - 1]], rules: { defendersPerLane: 3 } });
+    game.step();
+    return world.creeps;
+  };
+  for (const [n, hp, bounty] of [[10, 10000, 33], [20, 20000, 67]]) {
+    const bosses = spawned(n, [0, 1, 2]);
+    assert.deepEqual(bosses.map((c) => [c.hp, ...c.def.bounty, c.def.air]), Array(3).fill([hp, bounty, bounty, false]));
+  }
+  for (const n of [5, 15, 25]) assert.deepEqual(spawned(n, [0]).map((c) => c.def.air), Array(10).fill(true));
+  const factor = (n, type) => damageMultiplier(data.rules, type, data.waves[n - 1]);
+  for (const n of [11, 18]) {
+    assert.equal(data.waves[n - 1].armorType, 'fortified');
+    assert.ok(Math.abs(factor(n, 'pierce') - 0.35 / (1 + 0.06 * data.waves[n - 1].armor)) < 1e-9);
+  }
 });

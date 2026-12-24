@@ -124,5 +124,472 @@
    "food",
    "abilities"
   ]
+ },
+ {
+  "wave": 6,
+  "id": "stalker",
+  "name": "Stalker",
+  "countPerSpawn": 20,
+  "hp": 225,
+  "hpRegen": 0,
+  "armor": 3,
+  "armorType": "light",
+  "speed": 4.375,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 24,
+  "inherited": [
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 7,
+  "id": "water-runner",
+  "name": "Water Runner",
+  "countPerSpawn": 20,
+  "hp": 260,
+  "hpRegen": 0,
+  "armor": 4,
+  "armorType": "heavy",
+  "speed": 4.375,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 26,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "bountyDice",
+   "food"
+  ]
+ },
+ {
+  "wave": 8,
+  "id": "ice-troll",
+  "name": "Ice Troll",
+  "countPerSpawn": 20,
+  "hp": 300,
+  "hpRegen": 0.5,
+  "armor": 5,
+  "armorType": "heavy",
+  "speed": 4.6875,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 28,
+  "inherited": [
+   "hpRegen",
+   "armorType",
+   "moveType",
+   "bountyDice",
+   "food"
+  ]
+ },
+ {
+  "wave": 9,
+  "id": "wolf-rider",
+  "name": "Wolf Rider",
+  "countPerSpawn": 20,
+  "hp": 345,
+  "hpRegen": 0,
+  "armor": 7,
+  "armorType": "medium",
+  "speed": 5,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 30,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 10,
+  "id": "ice-general",
+  "name": "Ice General",
+  "countPerSpawn": 1,
+  "hp": 15000,
+  "hpRegen": 0,
+  "armor": 10,
+  "armorType": "heavy",
+  "speed": 5.4688,
+  "air": false,
+  "boss": true,
+  "bounty": [
+   50,
+   50
+  ],
+  "clearBonus": 32,
+  "inherited": [
+   "armorType",
+   "food"
+  ]
+ },
+ {
+  "wave": 11,
+  "id": "hovercraft",
+  "name": "Hovercraft",
+  "countPerSpawn": 20,
+  "hp": 375,
+  "hpRegen": 0,
+  "armor": 7,
+  "armorType": "fortified",
+  "speed": 4.9219,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 34,
+  "inherited": [
+   "level",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 12,
+  "id": "goblin-machine",
+  "name": "Goblin Machine",
+  "countPerSpawn": 20,
+  "hp": 500,
+  "hpRegen": 0,
+  "armor": 8,
+  "armorType": "heavy",
+  "speed": 4.6875,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 36,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "level",
+   "food"
+  ]
+ },
+ {
+  "wave": 13,
+  "id": "frosty-reptile",
+  "name": "Frosty Reptile",
+  "countPerSpawn": 20,
+  "hp": 625,
+  "hpRegen": 0,
+  "armor": 10,
+  "armorType": "heavy",
+  "speed": 5.8594,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 38,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 14,
+  "id": "demonic-pet",
+  "name": "Demonic Pet",
+  "countPerSpawn": 20,
+  "hp": 875,
+  "hpRegen": 0,
+  "armor": 10,
+  "armorType": "light",
+  "speed": 5.4688,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 40,
+  "inherited": [
+   "speed",
+   "moveType"
+  ]
+ },
+ {
+  "wave": 15,
+  "id": "matured-dragon",
+  "name": "Matured Dragon",
+  "countPerSpawn": 15,
+  "hp": 675,
+  "hpRegen": 0,
+  "armor": 12,
+  "armorType": "heavy",
+  "speed": 5.8594,
+  "air": true,
+  "boss": false,
+  "bounty": [
+   3,
+   3
+  ],
+  "clearBonus": 42,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 16,
+  "id": "ice-shard-golem",
+  "name": "Ice Shard Golem",
+  "countPerSpawn": 20,
+  "hp": 1100,
+  "hpRegen": 0,
+  "armor": 12,
+  "armorType": "heavy",
+  "speed": 5.4688,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   3,
+   3
+  ],
+  "clearBonus": 44,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 17,
+  "id": "eternal-spirit",
+  "name": "Eternal Spirit",
+  "countPerSpawn": 20,
+  "hp": 1300,
+  "hpRegen": 0,
+  "armor": 14,
+  "armorType": "medium",
+  "speed": 5.7813,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   3,
+   3
+  ],
+  "clearBonus": 46,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 18,
+  "id": "supply-tank",
+  "name": "Supply Tank",
+  "countPerSpawn": 20,
+  "hp": 1300,
+  "hpRegen": 0,
+  "armor": 10,
+  "armorType": "fortified",
+  "speed": 5.625,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   3,
+   3
+  ],
+  "clearBonus": 48,
+  "inherited": [
+   "hpRegen",
+   "armorType",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 19,
+  "id": "walking-corpse",
+  "name": "Walking Corpse",
+  "countPerSpawn": 20,
+  "hp": 1700,
+  "hpRegen": 0,
+  "armor": 10,
+  "armorType": "heavy",
+  "speed": 5.625,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   3,
+   3
+  ],
+  "clearBonus": 50,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 20,
+  "id": "frost-lieutenant",
+  "name": "Frost Lieutenant",
+  "countPerSpawn": 1,
+  "hp": 30000,
+  "hpRegen": 0,
+  "armor": 15,
+  "armorType": "heavy",
+  "speed": 5.625,
+  "air": false,
+  "boss": true,
+  "bounty": [
+   100,
+   100
+  ],
+  "clearBonus": 52,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 21,
+  "id": "totem-carrier",
+  "name": "Totem Carrier",
+  "countPerSpawn": 20,
+  "hp": 2000,
+  "hpRegen": 0,
+  "armor": 15,
+  "armorType": "heavy",
+  "speed": 5.9375,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   4,
+   4
+  ],
+  "clearBonus": 54,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 22,
+  "id": "unholy-knight",
+  "name": "Unholy Knight",
+  "countPerSpawn": 20,
+  "hp": 2300,
+  "hpRegen": 0,
+  "armor": 15,
+  "armorType": "heavy",
+  "speed": 6.25,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   4,
+   4
+  ],
+  "clearBonus": 56,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "level",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 23,
+  "id": "crystal-mage",
+  "name": "Crystal Mage",
+  "countPerSpawn": 20,
+  "hp": 2500,
+  "hpRegen": 0,
+  "armor": 16,
+  "armorType": "light",
+  "speed": 5.4688,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   4,
+   4
+  ],
+  "clearBonus": 58,
+  "inherited": [
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 24,
+  "id": "frozen-infernal",
+  "name": "Frozen Infernal",
+  "countPerSpawn": 20,
+  "hp": 2900,
+  "hpRegen": 0,
+  "armor": 17,
+  "armorType": "heavy",
+  "speed": 5.8594,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   4,
+   4
+  ],
+  "clearBonus": 60,
+  "inherited": [
+   "armorType",
+   "moveType"
+  ]
+ },
+ {
+  "wave": 25,
+  "id": "adult-dragon",
+  "name": "Adult Dragon",
+  "countPerSpawn": 15,
+  "hp": 2250,
+  "hpRegen": 0,
+  "armor": 20,
+  "armorType": "heavy",
+  "speed": 6.25,
+  "air": true,
+  "boss": false,
+  "bounty": [
+   4,
+   4
+  ],
+  "clearBonus": 62,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food",
+   "abilities"
+  ]
  }
 ]

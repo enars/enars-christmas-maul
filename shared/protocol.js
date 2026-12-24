@@ -3,7 +3,7 @@ export const PROTOCOL_VERSION = 1;
 
 /** client -> server */
 export const C = Object.freeze({
-  JOIN: 'join', CONFIGURE: 'configure', START: 'start', BUILD: 'build', SELL: 'sell', UPGRADE: 'upgrade', RESTART: 'restart', PING: 'ping',
+  JOIN: 'join', CONFIGURE: 'configure', START: 'start', BUILD: 'build', SELL: 'sell', UPGRADE: 'upgrade', RESTART: 'restart', VOTE: 'vote', PING: 'ping',
 });
 
 /** server -> client */

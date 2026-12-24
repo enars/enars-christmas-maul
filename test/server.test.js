@@ -287,3 +287,33 @@ test('a finished room returns to the lobby for a rematch', async (t) => {
   a.send('start');
   assert.equal((await b.next('init')).state.wave, 0);
 });
+
+test('fast mode and skip need every connected player', async (t) => {
+  const { client } = await boot(t);
+  const [a, b] = await lobbyOf(client, 2);
+  a.send('configure', { element: 'fire' });
+  b.send('configure', { element: 'ice' });
+  await a.next('lobby', (m) => m.players.length === 2 && m.players.every((p) => p.element));
+  a.send('start');
+  await a.next('init');
+  a.send('vote', { what: 'fast', on: true });
+  const alone = await a.next('snap', (m) => m.pace.fast.length === 1);
+  assert.deepEqual([alone.pace.speed, alone.pace.need], [1, 2]);
+  b.send('vote', { what: 'fast', on: true });
+  const fast = await a.next('snap', (m) => m.pace.fast.length === 2);
+  assert.equal(fast.pace.speed, 3);
+  const one = await a.next('snap');
+  const two = await a.next('snap');
+  assert.equal(two.tick - one.tick >= 6, true);
+  b.send('vote', { what: 'fast', on: false });
+  await a.next('snap', (m) => m.pace.speed === 1);
+
+  a.send('vote', { what: 'skip', on: true });
+  const waiting = await a.next('snap', (m) => m.pace.skip.length === 1);
+  assert.equal(waiting.state.phase, 'countdown');
+  b.socket.close();
+  const started = await a.next('snap', (m) => m.state.phase === 'wave');
+  assert.deepEqual([started.state.wave, started.pace.skip], [1, []]);
+  a.send('vote', { what: 'toString', on: true });
+  assert.equal((await a.next('error')).code, 'bad-message');
+});

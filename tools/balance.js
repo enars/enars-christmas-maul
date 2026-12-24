@@ -3,7 +3,7 @@
 // incomeFactor (default 1) is a what-if that scales start gold and clear bonus.
 import { loadGameData } from '../server/data.js';
 import { createGame } from '../shared/sim/index.js';
-import { spawnCount } from '../shared/sim/creeps.js';
+import { creepsPerLane, scaleWave } from '../shared/scaling.js';
 import { canPlace } from '../shared/grid.js';
 
 const LANE_WEST = [26, 82, 146];
@@ -45,28 +45,38 @@ function killZoneSpots(data, seat, element) {
       scored.push({ spot: [x, y], score: distances.filter((d) => d <= range).length });
     }
   }
-  return scored.sort((a, b) => b.score - a.score).slice(0, 60).map((s) => s.spot);
+  return scored.sort((a, b) => b.score - a.score).slice(0, 150).map((s) => s.spot);
 }
 
-/** Cheap towers with the opening gold, then saves for the best damage per gold, dumping the rest just before a wave. */
+/** Opens with cheap towers, then saves for whatever kills the next waves best per gold, counting splash on a stack. */
 function createBot(data, { seat, element }, spots) {
-  const [cheap, ...rest] = data.elements[element].towers;
-  const value = (t) => (t.attack.damage[0] + t.attack.damage[1]) / 2 / t.attack.cooldown / t.gold;
-  const better = rest.filter((t) => t.gold <= 100).sort((a, b) => value(b) - value(a))[0];
+  const { towers } = data.elements[element];
+  const waves = data.waves.map((w) => scaleWave(w, data.rules));
+  const value = (t, upcoming) => upcoming.reduce((sum, w) => {
+    const [low, high] = t.attack.damage;
+    const hits = t.attack.splash ? w.perSpawn : 1;
+    const bonus = t.effects.some((e) => e.kind === 'bonus-damage') && w.hp > 500 ? 500 : 0;
+    const typed = ((low + high) / 2) * data.rules.damageTable[t.attack.type][w.armorType] / (1 + data.rules.armorFactor * w.armor);
+    return sum + ((typed + bonus) * hits) / t.attack.cooldown / t.gold;
+  }, 0);
   let next = 0;
   const buy = (game, tower) => {
-    for (let i = next; i < spots.length; i++) {
-      const { ok, code } = game.build(seat, tower.id, ...spots[i]);
-      if (ok || code === 'bad-spot') next = i === next ? next + 1 : next;
-      if (ok || code === 'no-gold') return ok;
+    for (; next < spots.length; next++) {
+      const { ok, code } = game.build(seat, tower.id, ...spots[next]);
+      if (ok) next++;
+      if (ok || code !== 'bad-spot') return ok;
     }
     return false;
   };
   return (game) => {
-    const { state, gold } = game.snapshot();
-    const lastCall = state.phase === 'countdown' && state.timer <= cheap.buildTime + 1;
-    if (state.wave === 0 || lastCall) while (game.world.gold[seat] >= cheap.gold && buy(game, cheap));
-    else if (gold[seat] >= better.gold) buy(game, better);
+    const { state } = game.snapshot();
+    const opening = state.wave < 2;
+    const upcoming = waves.slice(state.wave, state.wave + 4);
+    if (!upcoming.length) return;
+    const worth = [...game.world.towers.values()].filter((t) => t.seat === seat).reduce((sum, t) => sum + t.def.gold, 0);
+    const reach = towers.filter((t) => t.gold <= (opening ? 10 : Math.max(45, (worth + game.world.gold[seat]) * 0.4)));
+    const target = reach.sort((x, y) => value(y, upcoming) - value(x, upcoming))[0];
+    while (game.world.gold[seat] >= target.gold && buy(game, target));
   };
 }
 
@@ -110,12 +120,13 @@ function main() {
     for (const plan of ['maze', 'killzone']) {
       const runs = Array.from({ length: seeds }, (_, i) => play(data, players, plan, i + 1, spotsOf));
       const totals = runs.map((r) => r.reduce((sum, w) => sum + w.leaks, 0));
+      const survived = (lives) => runs.map((r) => { let left = lives; for (const w of r) { left -= w.leaks; if (left <= 0) return w.n - 1; } return r.length; });
       const wins = Object.entries(data.rules.difficulties)
-        .map(([d, lives]) => `${d} ${totals.filter((t) => t < lives).length}/${seeds}`).join(', ');
+        .map(([d, lives]) => `${d} ${totals.filter((t) => t < lives).length}/${seeds} (reaches ${mean(survived(lives)).toFixed(0)})`).join(', ');
       console.log(`\n${name}, ${plan}: wins on ${wins}`);
       console.table(data.waves.map((w, i) => ({
         wave: w.wave,
-        creeps: spawnCount(w, data.rules) * players.reduce((n, p) => n + data.map.seats[p.seat].spawns.length, 0),
+        creeps: creepsPerLane(scaleWave(w, data.rules)) * players.length,
         leaks: +mean(runs.map((r) => r[i].leaks)).toFixed(1),
         'gold in hand': Math.round(mean(runs.map((r) => r[i].gold))),
         'gold in towers': Math.round(mean(runs.map((r) => r[i].worth))),

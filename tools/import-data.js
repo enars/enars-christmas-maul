@@ -66,7 +66,7 @@ write('data/maps/wintermaul-v13.json', {
 
 // ---- waves
 const waves = read(SRC + 'waves.json').waves;
-const PLAYABLE_WAVES = 5;
+const PLAYABLE_WAVES = 25;
 write('data/waves.json', waves.slice(0, PLAYABLE_WAVES).map((w) => ({
   wave: w.wave, id: slug(w.name), name: w.name, countPerSpawn: w.countPerSpawn,
   hp: w.hp, hpRegen: w.hpRegen, armor: w.armor, armorType: w.armorType,

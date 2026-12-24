@@ -39,7 +39,7 @@ export class Minimap {
       g.fillRect((toX(x) - VIEW.x) * k - size / 2, (toY(y) - VIEW.y) * k - size / 2, size, size);
     };
     for (const tower of world.towers.values()) spot(tower.x + 1, tower.y + 1, this.seatColor(tower.seat), 2.4);
-    for (const c of world.creeps.values()) spot(c.x, c.y, '#ff2d20', 2);
+    for (const c of world.creeps.values()) spot(c.x, c.y, c.wave?.boss ? '#ff8a1f' : '#ff2d20', c.wave?.boss ? 6 : 2);
     g.strokeStyle = '#ffffff'; g.lineWidth = 1.4;
     const w = camera.width / camera.zoom * k; const h = camera.height / camera.zoom * k;
     g.strokeRect((camera.x - VIEW.x) * k - w / 2, (camera.y - VIEW.y) * k - h / 2, w, h);

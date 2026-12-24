@@ -6,9 +6,11 @@ import { Renderer } from './renderer.js';
 import { World } from './world.js';
 import { Net } from './net.js';
 import { attachInput } from './input.js';
+import { forget } from './sprites/toolkit.js';
 import { el } from './ui/dom.js';
 import { Lobby } from './ui/lobby.js';
 import { Hud } from './ui/hud.js';
+import { PaceBar } from './ui/pace.js';
 import { Minimap } from './ui/minimap.js';
 import { BuildMenu } from './ui/build-menu.js';
 
@@ -33,11 +35,12 @@ async function boot() {
   const camera = new Camera();
   const renderer = new Renderer(canvas, data, terrain, camera);
   const world = new World(data, { event: onEvent });
-  const hud = new Hud(ui, data);
+  const hud = new Hud(ui, { data, seatColor: renderer.seatColor });
   let session = null;
 
   const net = new Net({ message: onMessage, status: (s) => hud.status(s) });
   const menu = new BuildMenu(ui, { data, world, camera, send: (t, body) => net.send(t, body), toast: (text, kind) => hud.toast(text, kind) });
+  const pace = new PaceBar(ui, { world, send: (t, body) => net.send(t, body) });
   const minimap = new Minimap(ui, { terrain, camera, seatColor: renderer.seatColor, jump: (x, y) => { camera.lookAt(x, y); menu.settle(); } });
   const home = el('button.home', { onclick: goToLane }, 'My lane');
   ui.append(home);
@@ -60,7 +63,7 @@ async function boot() {
   }
 
   function showGame(on) {
-    hud.root.hidden = !on; minimap.canvas.hidden = !on; home.hidden = !on;
+    hud.root.hidden = !on; minimap.canvas.hidden = !on; home.hidden = !on; pace.root.hidden = !on;
     if (on) lobby.hide(); else { menu.close(); world.reset(); hud.clear(); }
   }
 
@@ -109,8 +112,8 @@ async function boot() {
   function onEvent(kind, a, b) {
     if (kind === EV.BUILT) menu.built(a);
     else if (kind === EV.WAVE) {
-      const wave = data.wave(a);
-      hud.banner(`Wave ${a}`, `${wave?.name ?? ''}${wave?.air ? ', flying' : ''}`);
+      forget('creep/');
+      hud.banner(data.wave(a), world);
     } else if (kind === EV.CLEARED) hud.toast(`Wave ${a} cleared, +${b} gold`, 'info');
     else if (kind === EV.OVER) { menu.close(); setTimeout(() => { if (world.active) hud.result(a, world, playAgain); }, RESULT_DELAY_MS); }
   }
@@ -144,7 +147,7 @@ async function boot() {
     world.update(now, dt);
     menu.update();
     renderer.draw(world, menu.view, now);
-    if (world.active) { hud.update(world, now); minimap.draw(world, now); }
+    if (world.active) { hud.update(world, now); pace.update(); minimap.draw(world, now); }
     if (debug) {
       const { frames } = window.wintermaul;
       frames.push({ dt: dt * 1000, cpu: (seconds() - now) * 1000 });

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadGameData } from '../server/data.js';
-import { spawnCount } from '../shared/sim/creeps.js';
+import { creepsPerLane, scaleWave } from '../shared/scaling.js';
 import { nextTower, upgradeCost } from '../shared/upgrades.js';
 
 const original = (name) => JSON.parse(readFileSync(new URL(`../research/data/v13_final/${name}.json`, import.meta.url)));
@@ -39,6 +39,14 @@ test('towers match the original, except values listed as assumed', () => {
   assert.deepEqual(assumed, [['flame-staff', ['cooldown']]]);
 });
 
+test('special waves are where the original has them', () => {
+  const which = (test) => data.waves.filter(test).map((w) => w.wave);
+  assert.deepEqual(which((w) => w.air), [5, 15, 25]);
+  assert.deepEqual(which((w) => w.boss), [10, 20]);
+  assert.deepEqual(which((w) => w.armorType === 'fortified'), [11, 18]);
+  assert.deepEqual(which((w) => w.hpRegen > 0), [5, 8]);
+});
+
 test('economy, lives and timing match the original', () => {
   const { startGold, sellTime, firstWaveDelay, waveDelay, difficulties } = data.rules;
   assert.deepEqual({ startGold, sellTime, firstWaveDelay, waveDelay, difficulties },
@@ -47,8 +55,12 @@ test('economy, lives and timing match the original', () => {
 
 test('the 3-player spawn counts are the ones in ADAPTATIONS.md', () => {
   assert.equal(data.map.seats.length, 3);
-  assert.deepEqual(data.waves.map((w) => spawnCount(w, data.rules)), [7, 7, 7, 7, 5]);
-  assert.deepEqual(data.waves.map((w) => spawnCount(w, { defendersPerLane: 1 })), [20, 20, 20, 20, 15]);
+  const perLane = (rules) => data.waves.map((w) => creepsPerLane(scaleWave(w, rules)));
+  const pattern = (ground, air, boss) => Array.from({ length: 25 }, (_, i) => ({ 5: air, 15: air, 25: air, 10: boss, 20: boss })[i + 1] ?? ground);
+  assert.deepEqual(perLane(data.rules), pattern(14, 10, 1));
+  assert.deepEqual(perLane({ defendersPerLane: 1 }), pattern(40, 30, 2));
+  const [ten, twenty] = [10, 20].map((n) => scaleWave(data.waves[n - 1], data.rules));
+  assert.deepEqual([ten.hp, ten.bounty, twenty.hp, twenty.bounty], [10000, [33, 33], 20000, [67, 67]]);
 });
 
 test('upgrading costs the same as selling and rebuilding', () => {

@@ -1,6 +1,7 @@
 import { EV } from '../protocol.js';
 import { FOOTPRINT, canPlace } from '../grid.js';
 import { nextTower, upgradeCost } from '../upgrades.js';
+import { scaleWave } from '../scaling.js';
 import { createRng } from './rng.js';
 import { createPathing } from './pathing.js';
 import { EFFECTS } from './effects.js';
@@ -11,7 +12,8 @@ import { stepProjectiles } from './projectiles.js';
 const refuse = (code) => ({ ok: false, code });
 
 /** @param elements array of element definitions, or an object keyed by element id */
-export function createGame({ map, waves, elements, rules, players, difficulty = rules.defaultDifficulty, seed = 1 }) {
+export function createGame({ map, waves: originalWaves, elements, rules, players, difficulty = rules.defaultDifficulty, seed = 1 }) {
+  const waves = originalWaves.map((w) => scaleWave(w, rules));
   const byId = new Map(Object.values(elements).map((e) => [e.id, e]));
   const arsenal = new Map(players.map(({ seat, element }) => {
     if (!map.seats[seat]) throw new Error(`unknown seat ${seat}`);
@@ -104,13 +106,18 @@ export function createGame({ map, waves, elements, rules, players, difficulty = 
     return { ok: true, id };
   }
 
+  /** Ends the wait before the next wave. */
+  function skip() {
+    if (phase === 'countdown') nextWaveAt = world.tick + 1;
+  }
+
   const state = () => ({
     phase, wave, lives: world.lives, alive: world.creeps.length,
     timer: phase === 'countdown' ? +((nextWaveAt - world.tick) * world.dt).toFixed(2) : null,
   });
 
   return {
-    step, build, sell, upgrade,
+    step, build, sell, upgrade, skip,
     drainEvents() {
       const { events } = world;
       world.events = [];
@@ -123,6 +130,7 @@ export function createGame({ map, waves, elements, rules, players, difficulty = 
       players: world.players.map(({ seat, element }) => ({ seat, element })), difficulty, state: state(),
       towers: [...world.towers.values()].map((t) => describeTower(world, t)),
     }),
+    get phase() { return phase; },
     /** Live internals, for tests and tools only. */
     world,
   };

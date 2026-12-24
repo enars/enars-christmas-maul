@@ -54,7 +54,7 @@ class Room {
       this.players.splice(this.players.indexOf(absent), 1);
     }
     const seat = this.freeSeat();
-    const player = { seat, name: this.data.map.seats[seat].name, element: null, token: randomBytes(18).toString('base64url'), session: null, queue: [] };
+    const player = { seat, name: this.data.map.seats[seat].name, element: null, token: randomBytes(18).toString('base64url'), session: null, queue: [], votes: { fast: false, skip: false } };
     this.players.push(player);
     this.players.sort((a, b) => a.seat - b.seat);
     return player;
@@ -86,6 +86,7 @@ class Room {
     if (leave && this.phase === 'lobby') this.players.splice(this.players.indexOf(player), 1);
     this.pickHost();
     if (this.phase === 'lobby') this.broadcastLobby();
+    this.skipIfAgreed();
     if (this.connected.length) return;
     this.stopLoop();
     if (!this.players.length) return this.onEmpty(this);
@@ -139,10 +140,35 @@ class Room {
     if (this.phase !== 'over') throw new Refusal('in-progress');
     this.phase = 'lobby';
     this.game = null;
+    for (const p of this.players) p.votes = { fast: false, skip: false };
     this.broadcastLobby();
   }
 
   // ---- game
+  agreed(what) {
+    return this.connected.length > 0 && this.connected.every((p) => p.votes[what]);
+  }
+
+  get speed() {
+    return this.agreed('fast') ? this.data.rules.fastSpeed : 1;
+  }
+
+  pace() {
+    const seats = (what) => this.connected.filter((p) => p.votes[what]).map((p) => p.seat);
+    return { speed: this.speed, fastSpeed: this.data.rules.fastSpeed, need: this.connected.length, fast: seats('fast'), skip: seats('skip') };
+  }
+
+  vote(player, { what, on }) {
+    if (this.phase !== 'playing' || !has(player.votes, what) || typeof on !== 'boolean') throw new Refusal('bad-message');
+    if (what === 'skip' && this.game.phase !== 'countdown') return;
+    player.votes[what] = on;
+    this.skipIfAgreed();
+  }
+
+  skipIfAgreed() {
+    if (this.phase === 'playing' && this.agreed('skip')) this.game.skip();
+  }
+
   command(player, message) {
     if (!this.game) throw new Refusal('bad-message', 'the game has not started');
     const { seat } = player;
@@ -158,8 +184,8 @@ class Room {
     player.queue = [];
     const init = this.game.init();
     init.players = init.players.map((p) => ({ ...p, name: this.players.find((q) => q.seat === p.seat).name }));
-    player.session.send(encode(S.INIT, { seat: player.seat, ...init }));
-    player.session.send(encode(S.SNAP, { ...this.game.snapshot(), ev: [] }));
+    player.session.send(encode(S.INIT, { seat: player.seat, ...init, pace: this.pace() }));
+    player.session.send(encode(S.SNAP, { ...this.game.snapshot(), pace: this.pace(), ev: [] }));
   }
 
   collectEvents() {
@@ -173,7 +199,8 @@ class Room {
   sendSnapshots() {
     this.collectEvents();
     const snapshot = this.game.snapshot();
-    const body = JSON.stringify({ t: S.SNAP, ...snapshot }).slice(0, -1);
+    if (snapshot.state.phase !== 'countdown') for (const p of this.players) p.votes.skip = false;
+    const body = JSON.stringify({ t: S.SNAP, ...snapshot, pace: this.pace() }).slice(0, -1);
     for (const p of this.connected) {
       if (p.session.connection.buffered > SLOW_CLIENT_BYTES) {
         // Rejoining gives a full init, which is cheaper than an endless backlog.
@@ -196,13 +223,14 @@ class Room {
     let sinceSnapshot = 0;
     const advance = () => {
       const time = this.now();
-      owed = Math.min(owed + (time - last) / tickMs, MAX_CATCH_UP_TICKS);
+      const { speed } = this;
+      owed = Math.min(owed + ((time - last) / tickMs) * speed, MAX_CATCH_UP_TICKS * speed);
       last = time;
       for (; owed >= 1; owed--) {
         this.game.step();
         sinceSnapshot++;
       }
-      if (sinceSnapshot < ticksPerSnapshot) return;
+      if (sinceSnapshot < ticksPerSnapshot * speed) return;
       sinceSnapshot = 0;
       this.sendSnapshots();
     };
@@ -307,6 +335,7 @@ export function createRooms({ data, emptyGraceMs = 5 * 60 * 1000, maxRooms = 200
     if (!room) throw new Refusal('bad-message', 'join a room first');
     if (message.t === C.CONFIGURE) return room.configure(player, message);
     if (message.t === C.START) return room.start(player);
+    if (message.t === C.VOTE) return room.vote(player, message);
     if (message.t === C.RESTART) return room.restart();
     if ([C.BUILD, C.SELL, C.UPGRADE].includes(message.t)) return room.command(player, message);
     throw new Refusal('bad-message', 'unknown type');

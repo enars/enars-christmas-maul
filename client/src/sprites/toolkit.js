@@ -36,6 +36,15 @@ export function cached(key, scale, box, draw) {
   return s;
 }
 
+/** Drops cached sprites by key prefix. Phones cap total canvas memory, and Safari frees a canvas late unless it is emptied. */
+export function forget(prefix) {
+  for (const [id, s] of cache) {
+    if (!id.startsWith(prefix)) continue;
+    s.canvas.width = 0; s.canvas.height = 0;
+    cache.delete(id);
+  }
+}
+
 export const stamp = (g, s, x, y) => g.drawImage(s.canvas, x - s.ox, y - s.oy, s.w, s.h);
 
 export function poly(g, fill, ...pts) {

@@ -140,7 +140,7 @@ export function createPathing(map) {
    * Where a ground creep should walk next: the farthest point along its path it can reach in a straight line.
    * With no open path it follows the path that ignores towers, and `blocker` is set once a tower is directly ahead.
    */
-  function steer(x, y, offsetX, offsetY, checkpoint) {
+  function steer(x, y, checkpoint) {
     const start = cellAt(x, y);
     if (blocked[start]) return { x, y, blocker: occupant[start] };
     let field = fieldTo(checkpoint);
@@ -157,14 +157,14 @@ export function createPathing(map) {
       }
       if (cell === start) best = to;
       cell = to;
-      const px = (cell % width) + 0.5 + offsetX;
-      const py = Math.floor(cell / width) + 0.5 + offsetY;
+      const px = (cell % width) + 0.5;
+      const py = Math.floor(cell / width) + 0.5;
       if (segmentClear(blocked, width, x, y, px, py)) {
         best = cell;
         hidden = 0;
       } else if (++hidden > MAX_HIDDEN) break;
     }
-    return { x: (best % width) + 0.5 + offsetX, y: Math.floor(best / width) + 0.5 + offsetY, blocker: 0 };
+    return { x: (best % width) + 0.5, y: Math.floor(best / width) + 0.5, blocker: 0 };
   }
 
   const setTower = (tower, id) => {

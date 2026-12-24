@@ -6,6 +6,7 @@
   "firstWaveDelay": 60,
   "waveDelay": 30,
   "defendersPerLane": 3,
+  "fastSpeed": 3,
   "difficulties": { "easy": 40, "normal": 20, "hard": 10, "perfection": 1 },
   "defaultDifficulty": "normal",
   "armorFactor": 0.06,

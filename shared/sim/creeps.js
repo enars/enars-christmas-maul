@@ -1,38 +1,21 @@
 import { CREEP_FLAG, EV } from '../protocol.js';
-import { isWalkable } from '../grid.js';
 import { isSlowed, isStunned } from './effects.js';
 import { damageTower } from './towers.js';
 
-const GROUND_SPREAD = 0.3;
-const AIR_SPREAD = 1.2;
 const RESTEER_TICKS = 5;
 
 const inside = ([x0, y0, x1, y1], x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
 
-function spawnCells(world, rect) {
-  const all = [];
-  for (let y = Math.ceil(rect[1]); y + 1 <= rect[3]; y++) {
-    for (let x = Math.ceil(rect[0]); x + 1 <= rect[2]; x++) if (isWalkable(world.map, x, y)) all.push([x, y]);
-  }
-  const free = all.filter(([x, y]) => !world.pathing.isBlocked(x, y));
-  return world.rng.shuffle(free.length ? free : all);
-}
-
-/** The original shares each lane between `defendersPerLane` players; with one, keep the creeps per player. */
-export const spawnCount = (def, rules) => (def.boss ? def.countPerSpawn : Math.ceil(def.countPerSpawn / rules.defendersPerLane));
-
+/** As in the original, every creep of a spawn starts on its centre with the same orders, so splash hits the whole stack. */
 export function spawnWave(world, def) {
-  const count = spawnCount(def, world.rules);
-  const { map, rng } = world;
-  const spread = def.air ? AIR_SPREAD : GROUND_SPREAD;
+  const { map } = world;
   for (const { seat } of world.players) {
-    for (const spawn of map.seats[seat].spawns) {
-      const cells = spawnCells(world, spawn.rect);
-      for (let i = 0; i < count; i++) {
-        const [x, y] = cells[i % cells.length];
+    const { spawns } = map.seats[seat];
+    for (const spawn of def.boss ? spawns.slice(0, def.bossesPerLane) : spawns) {
+      const [x, y] = spawn.center;
+      for (let i = 0; i < def.perSpawn; i++) {
         world.creeps.push({
-          id: world.nextCreepId++, def, hp: def.hp, x: x + 0.2 + 0.6 * rng.float(), y: y + 0.2 + 0.6 * rng.float(),
-          offsetX: (rng.float() * 2 - 1) * spread, offsetY: (rng.float() * 2 - 1) * spread,
+          id: world.nextCreepId++, def, hp: def.hp, x, y,
           route: map.routes[spawn.route].map((id) => map.checkpoints[id]), leg: 0,
           slowUntil: 0, stunAt: Infinity, attackReadyAt: 0, reorderAt: 0, steering: null, steeredFor: 0, gone: false,
         });
@@ -43,9 +26,9 @@ export function spawnWave(world, def) {
 
 function steering(world, creep) {
   const { pathing } = world;
-  if (creep.steering && creep.steeredFor === pathing.version && (world.tick + creep.id) % RESTEER_TICKS) return creep.steering;
+  if (creep.steering && creep.steeredFor === pathing.version && world.tick % RESTEER_TICKS) return creep.steering;
   creep.steeredFor = pathing.version;
-  creep.steering = pathing.steer(creep.x, creep.y, creep.offsetX, creep.offsetY, creep.route[creep.leg]);
+  creep.steering = pathing.steer(creep.x, creep.y, creep.route[creep.leg]);
   return creep.steering;
 }
 
@@ -74,7 +57,7 @@ function advance(world, creep, distance) {
     let goal;
     if (creep.def.air) {
       const [tx, ty] = creep.route[creep.leg].target;
-      goal = { x: tx + creep.offsetX, y: ty + creep.offsetY, blocker: 0 };
+      goal = { x: tx, y: ty, blocker: 0 };
     } else {
       goal = steering(world, creep);
     }

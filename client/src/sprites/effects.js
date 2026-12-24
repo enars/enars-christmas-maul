@@ -30,10 +30,10 @@ const impacts = {
   },
 };
 
-const puff = (color, count, spread, size) => (g, { k, x, y }) => {
+const puff = (color, count, spread, size) => (g, { k, x, y, e: { size: scale = 1 } }) => {
   for (let i = 0; i < count; i++) {
     const a = i * (Math.PI * 2 / count) + 0.5;
-    dot(g, `rgba(${color},${0.75 * (1 - k)})`, x + Math.cos(a) * spread * k, y - 7 + Math.sin(a) * spread * PITCH * k - k * 9, size * (1 - k * 0.45));
+    dot(g, `rgba(${color},${0.75 * (1 - k)})`, x + Math.cos(a) * spread * scale * k, y - 7 + Math.sin(a) * spread * scale * PITCH * k - k * 9, size * scale * (1 - k * 0.45));
   }
 };
 

@@ -10,6 +10,8 @@ const RECOIL = 0.28;
 const DETAIL_ZOOM = 0.3;
 const DOT_ZOOM = 0.17;
 const SHIP_AT = { x: 92.2, y: 178 };
+const BAR = { w: 28, h: 5 };
+const BOSS_BAR = { w: 104, h: 9 };
 const NEUTRAL = '#aab4c6';
 
 export function towerBase(type, color, scale) {
@@ -66,7 +68,7 @@ export class Renderer {
       if (this.visible(toX(c.x), toY(c.y), 110)) push(c.y, this.drawTower, tower);
     }
     for (const creep of world.creeps.values()) {
-      if (creep.visible && this.visible(toX(creep.x), toY(creep.y), 60)) push(creep.y + (creep.z ? 3 : 0), this.drawCreep, creep);
+      if (creep.visible && this.visible(toX(creep.x), toY(creep.y), creep.wave?.boss ? 170 : 90)) push(creep.y + (creep.z ? 3 : 0), this.drawCreep, creep);
     }
     for (const p of world.projectiles) push(p.y + 1.5, this.drawProjectile, p);
     for (const c of this.checkpoints ??= this.uniqueCheckpoints()) push(c.target[1], this.drawBanner, c);
@@ -173,12 +175,12 @@ export class Renderer {
     const { g } = this;
     const x = toX(c.x); const y = toY(c.y, c.z);
     if (this.camera.zoom < DOT_ZOOM) {
-      dot(g, '#e2352f', x, y, 2.6 / this.camera.zoom);
+      dot(g, c.wave?.boss ? '#ff8a1f' : '#e2352f', x, y, (c.wave?.boss ? 6 : 2.6) / this.camera.zoom);
       return;
     }
     const look = c.sprite;
-    const rate = c.z ? t * 2.2 + c.id * 0.13 : c.walked * 0.62;
-    const phase = c.stunned && !c.z ? 0 : rate % 1;
+    const rate = look.tempo ? t * look.tempo + c.id * 0.13 : c.walked * (look.stride ?? 0.62);
+    const phase = c.stunned && !look.tempo ? 0 : rate % 1;
     const frame = Math.floor(phase * look.frames) % look.frames;
     const key = `creep/${c.wave?.id}/${frame}${c.facing}${c.flip ? 'l' : 'r'}${c.slowed ? 's' : ''}`;
     const s = cached(key, this.scale, look.box, (q) => {
@@ -192,7 +194,7 @@ export class Renderer {
         q.fillRect(-look.box.ox, -look.box.oy, look.box.w, look.box.h);
       }
     });
-    if (c.z) dot(g, 'rgba(16,26,48,0.32)', x, y + c.z, 15, 10);
+    if (c.z) dot(g, 'rgba(16,26,48,0.32)', x, y + c.z, ...(look.shadow ?? [15, 10]));
     const lunge = c.attacking ? Math.max(0, Math.sin(t * 9 + c.id)) * 3 : 0;
     stamp(g, s, x + c.hx * lunge, y + c.hy * lunge);
   }
@@ -200,12 +202,12 @@ export class Renderer {
   drawHealth(c) {
     const { g } = this;
     const x = toX(c.x); const y = toY(c.y, c.z) - c.sprite.height - 8;
-    if (!this.visible(x, y, 20)) return;
+    const { w, h } = c.wave?.boss ? BOSS_BAR : BAR;
+    if (!this.visible(x, y, w)) return;
     const k = Math.max(0, Math.min(1, c.hp / c.maxHp));
-    const w = 28;
-    g.fillStyle = '#101624'; g.fillRect(x - w / 2 - 1, y - 1, w + 2, 7);
+    g.fillStyle = '#101624'; g.fillRect(x - w / 2 - 1, y - 1, w + 2, h + 2);
     g.fillStyle = k > 0.6 ? '#4fd64a' : k > 0.3 ? '#f5c02e' : '#ef4136';
-    g.fillRect(x - w / 2, y, w * k, 5);
+    g.fillRect(x - w / 2, y, w * k, h);
   }
 
   drawProjectile(p, world, t) {

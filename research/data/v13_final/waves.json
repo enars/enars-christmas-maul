@@ -196,10 +196,9 @@
    "bountyMin": 2,
    "bountyMax": 2,
    "abilities": [],
-   "hpRegen": 2,
+   "hpRegen": 0,
    "incomeOnClear": 24,
    "inheritedFromStock127a": [
-    "hpRegen",
     "moveType",
     "food"
    ],
