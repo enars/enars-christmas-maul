@@ -1,0 +1,215 @@
+{
+ "id": "fire",
+ "name": "Forge of Fire",
+ "builder": "Fire Minion",
+ "description": "Allows you to summon the powers of fire to aid you. Fire towers have moderate damage and splash damage. Fire Towers do extra damage to Heavy Armor, but reduced to Fortified and Light.",
+ "towers": [
+  {
+   "id": "flare-tower",
+   "name": "Flare Tower",
+   "description": "Light fire tower, does light damage. 3-8 damage, and light splash damage. \n\nAttacks land and air units.",
+   "gold": 10,
+   "sell": 7,
+   "buildTime": 5,
+   "hp": 500,
+   "attack": {
+    "damage": [
+     3,
+     8
+    ],
+    "cooldown": 1,
+    "range": 10.9375,
+    "type": "pierce",
+    "projectileSpeed": 28.125,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.0781,
+     "half": 0.1563,
+     "quarter": 0.3906,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "hp",
+    "weaponsEnabled",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_range",
+    "a1_type",
+    "a1_projectileSpeed",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "flame-dancer",
+   "name": "Flame Dancer",
+   "description": "Medium fire tower. Has greater splash damage and attacks fairly quickly. 20-50 damage. \n\nAttacks land and air units.",
+   "gold": 45,
+   "sell": 34,
+   "buildTime": 18,
+   "hp": 1000,
+   "attack": {
+    "damage": [
+     20,
+     50
+    ],
+    "cooldown": 0.9,
+    "range": 12.5,
+    "type": "pierce",
+    "projectileSpeed": 14.8438,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.2344,
+     "half": 0.4688,
+     "quarter": 0.7031,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_range",
+    "a1_type",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "meteor-watcher",
+   "name": "Meteor Watcher",
+   "description": "The third iteration of the Flame line. While the damage is greater, the splash from the meteor is large. 75-100 damage. \n\nAttacks land and air units.",
+   "gold": 95,
+   "sell": 71,
+   "buildTime": 32,
+   "hp": 1500,
+   "attack": {
+    "damage": [
+     75,
+     100
+    ],
+    "cooldown": 1.2,
+    "range": 14.0625,
+    "type": "pierce",
+    "projectileSpeed": 78.125,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.7031,
+     "half": 1.5625,
+     "quarter": 3.125,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_type",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "blast-furnace",
+   "name": "Blast Furnace",
+   "description": "First, the most noticable difference in the Blast Furnace is the splash damage, it's nearly double the Meteor Watcher. An excellent addition to any defense. 225-250 damage. \n\nAttacks land and air units.",
+   "gold": 200,
+   "sell": 150,
+   "buildTime": 61,
+   "hp": 4500,
+   "attack": {
+    "damage": [
+     225,
+     250
+    ],
+    "cooldown": 1.15,
+    "range": 12.5,
+    "type": "pierce",
+    "projectileSpeed": 156.25,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 1.4063,
+     "half": 3.125,
+     "quarter": 6.25,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "abilities",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_range",
+    "a1_type",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "flame-staff",
+   "name": "Flame Staff",
+   "description": "At the height of all the fiery things looms the Flame Staff. It seems to have learned a trick from Electirc Towers, it's very fast, but it has lowish splash and damage. 100-150 damage. \n\nAttacks land and air units.",
+   "gold": 350,
+   "sell": 263,
+   "buildTime": 90,
+   "hp": 6000,
+   "attack": {
+    "damage": [
+     100,
+     150
+    ],
+    "cooldown": 1,
+    "range": 10.9375,
+    "type": "pierce",
+    "projectileSpeed": 17.1875,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.7813,
+     "half": 1.5625,
+     "quarter": 2.3438,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [],
+   "assumed": [
+    "cooldown"
+   ],
+   "inherited": [
+    "abilities",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a2_cooldown",
+    "a2_halfFactor",
+    "a2_quarterFactor"
+   ]
+  }
+ ]
+}

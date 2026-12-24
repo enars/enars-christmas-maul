@@ -1,0 +1,2831 @@
+{
+ "source": "Wintermaul TD v13.0 Final: war3map.w3u",
+ "notes": [
+  "There is NO upgrade path in the map; players sell and rebuild",
+  "damage = base + dice, rolled uniformly for 1 die",
+  "sellRefund is the unit point value paid by the Sell trigger",
+  "splash radii in WC3 units; quarter/half factors from stock data",
+  "inheritedFromStock127a lists fields NOT set by the map (TFT 1.27a stock; may differ from RoC 1.12)"
+ ],
+ "elements": [
+  {
+   "elementBuilding": {
+    "id": "hbla",
+    "name": "Crystal Castle",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.tga",
+    "tooltip": "The Crystal Towers are generally higher in quality than the other tower types, but are also more expensive. Strategic placement of these towers is the key."
+   },
+   "builder": {
+    "id": "uC98",
+    "name": "Crystal Molder",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hgtw",
+     "base": "hgtw",
+     "name": "Crystal Shooter",
+     "gold": 15,
+     "lumber": 0,
+     "buildTimeSec": 8,
+     "sellRefund": 10,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Basic tower of the crystal defense. The Crystal Shooter has relatively high chaos damage for its cost.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 10,
+       "damageMax": 13,
+       "cooldown": 0.8,
+       "range": 750,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon",
+      "a1_projectileSpeed"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "hctw",
+     "base": "hctw",
+     "name": "Crystal Blaster",
+     "gold": 65,
+     "lumber": 0,
+     "buildTimeSec": 25,
+     "sellRefund": 50,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The second tower of crystal defense. Does much higher damage than the Shooter, and also deals splash damage.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 41,
+       "damageMax": 62,
+       "cooldown": 1.0,
+       "range": 700,
+       "attackType": "chaos",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 50,
+        "half": 100,
+        "quarter": 125,
+        "halfFactor": 0.5,
+        "quarterFactor": 0.1,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "a1_dice",
+      "a1_sides",
+      "a1_splashFull",
+      "a1_splashHalf",
+      "a1_splashQuarter",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 3000
+    },
+    {
+     "id": "nfrm",
+     "base": "nfrm",
+     "name": "Crystal Bouncer",
+     "gold": 130,
+     "lumber": 0,
+     "buildTimeSec": 45,
+     "sellRefund": 100,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The Crystal Bouncer has a high range and moderate attack power. It is equipped with the Moon Glaive ability, so it's attacks bounce off the enemies. It's speed is matched only by the Crystal Fury.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 71,
+       "damageMax": 85,
+       "cooldown": 0.6,
+       "range": 800,
+       "attackType": "chaos",
+       "weapon": "mbounce",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "note": "bouncing missile"
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Amgl",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "lumber",
+      "sellRefund",
+      "pathTex",
+      "minRange"
+     ],
+     "hp": 3000
+    },
+    {
+     "id": "hwtw",
+     "base": "hwtw",
+     "name": "Crystal Fury",
+     "gold": 240,
+     "lumber": 0,
+     "buildTimeSec": 50,
+     "sellRefund": 210,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The Crystal Fury is a fast attacking tower with high damage and critical strike. One of the deadliest towers of crystal defense.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 111,
+       "damageMax": 130,
+       "cooldown": 0.3,
+       "range": 700,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "ACct"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "minRange"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "hhou",
+     "base": "hhou",
+     "name": "Crystal Slower",
+     "gold": 270,
+     "lumber": 0,
+     "buildTimeSec": 60,
+     "sellRefund": 230,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The Crystal Slower is one of the best slowing towers in the game. It deals splash damage and slows the enemies. It costs quite a bit, however.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 211,
+       "damageMax": 235,
+       "cooldown": 0.7,
+       "range": 800,
+       "attackType": "chaos",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 50,
+        "half": 75,
+        "quarter": 100,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afrb",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "minRange",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 6000
+    },
+    {
+     "id": "owtw",
+     "base": "owtw",
+     "name": "Crystal Dissolver",
+     "gold": 550,
+     "lumber": 0,
+     "buildTimeSec": 80,
+     "sellRefund": 430,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The ultimate tower of crystal defense. Extremely high damage at a fast speed. Huge range to top it all off. It all comes at a high price. It's worth it.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 1001,
+       "damageMax": 1100,
+       "cooldown": 0.9,
+       "range": 3000,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon",
+      "a1_projectileSpeed"
+     ],
+     "hp": 8000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "hC85",
+    "name": "Undead Portal",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\12x12Simple.tga",
+    "tooltip": "Allows you to summon the powers of undead to aid you. Undead towers have moderate damage and some special abilities."
+   },
+   "builder": {
+    "id": "uC81",
+    "name": "Undead Summoner",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hC86",
+     "base": "hhou",
+     "name": "Skeleton-Face",
+     "gold": 15,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 11,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Slow attack - High Damage",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 16,
+       "damageMax": 16,
+       "cooldown": 2.0,
+       "range": 700,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "hp",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_type"
+     ]
+    },
+    {
+     "id": "hC90",
+     "base": "hgtw",
+     "name": "Lisk",
+     "gold": 25,
+     "lumber": 0,
+     "buildTimeSec": 22,
+     "sellRefund": 19,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Decent speed dmg n range",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 26,
+       "damageMax": 26,
+       "cooldown": 1.0,
+       "range": 800,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_type",
+      "a1_weapon",
+      "a1_projectileSpeed"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "hC88",
+     "base": "hctw",
+     "name": "Dragon of the Shire",
+     "gold": 150,
+     "lumber": 0,
+     "buildTimeSec": 46,
+     "sellRefund": 113,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Decent Speed, damg- casts faerie fire",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 150,
+       "damageMax": 150,
+       "cooldown": 1.1,
+       "range": 800,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1200,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afae"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "acquire",
+      "a1_dice",
+      "a1_range"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "hC89",
+     "base": "hgtw",
+     "name": "Doomguard",
+     "gold": 200,
+     "lumber": 0,
+     "buildTimeSec": 50,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Doomguard- fast shooting n nice magic",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 76,
+       "damageMax": 76,
+       "cooldown": 0.6,
+       "range": 1000,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 2500,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aenr",
+      "ACct",
+      "ACff"
+     ],
+     "scriptEffect": {
+      "text": "on attack: target HP x0.70 (not waves 10/20/30)",
+      "scriptLine": null
+     },
+     "inheritedFromStock127a": [
+      "buildTime",
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 2500
+    },
+    {
+     "id": "nC87",
+     "base": "nfrm",
+     "name": null,
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 3,
+     "sellRefund": 263,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Summons the most powerful of undead buildings which can summon upon the Great Evil Arthas who deals great damage",
+     "attacks": [],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "disabledWeaponSlots": [
+      1
+     ],
+     "abilities": [
+      "Avul"
+     ],
+     "inheritedFromStock127a": [
+      "lumber",
+      "buildTime",
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange"
+     ],
+     "hp": 10000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "nwgt",
+    "name": "Earth Gate",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.blp",
+    "tooltip": "Use earth bound structures to fight on your side.  Earth structures have large splash damage."
+   },
+   "builder": {
+    "id": "efon",
+    "name": "Gaia's Servant",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "emow",
+     "base": "emow",
+     "name": "Nature Pool",
+     "gold": 10,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 7,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.blp",
+     "requires": [],
+     "tooltip": "Light earth tower, does 3-6, and some splash damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 3,
+       "damageMax": 6,
+       "cooldown": 1.0,
+       "range": 700,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 35,
+        "half": 70,
+        "quarter": 105,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "acquire",
+      "minRange",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 500
+    },
+    {
+     "id": "hC80",
+     "base": "hctw",
+     "name": "Terran Protector",
+     "gold": 40,
+     "lumber": 0,
+     "buildTimeSec": 23,
+     "sellRefund": 30,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.blp",
+     "requires": [],
+     "tooltip": "Heavy earth tower, does medium damage. 31-38 damage, and splash damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 31,
+       "damageMax": 38,
+       "cooldown": 1.0,
+       "range": 700,
+       "attackType": "siege",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 35,
+        "half": 70,
+        "quarter": 105,
+        "halfFactor": 0.5,
+        "quarterFactor": 0.1,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "hp",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ]
+    },
+    {
+     "id": "hC82",
+     "base": "hctw",
+     "name": "Gaia's Box",
+     "gold": 100,
+     "lumber": 0,
+     "buildTimeSec": 40,
+     "sellRefund": 75,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Little is known of this box.  A gift from gaia, it has huge splash and magical damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 76,
+       "damageMax": 100,
+       "cooldown": 1.75,
+       "range": 700,
+       "attackType": "siege",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 75,
+        "half": 125,
+        "quarter": 175,
+        "halfFactor": 0.5,
+        "quarterFactor": 0.1,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 1500
+    },
+    {
+     "id": "hC84",
+     "base": "hctw",
+     "name": "Land-quaker",
+     "gold": 170,
+     "lumber": 0,
+     "buildTimeSec": 60,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "This mystic horn makes the ground and sky tremble with its earthquakes. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 50,
+       "damageMax": 340,
+       "cooldown": 1.5,
+       "range": 100,
+       "attackType": "siege",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 100,
+        "half": 250,
+        "quarter": 450,
+        "halfFactor": 0.5,
+        "quarterFactor": 0.1,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "gold",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 4000
+    },
+    {
+     "id": "eC83",
+     "base": "eate",
+     "name": "Gaia",
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 275,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.blp",
+     "requires": [],
+     "tooltip": "The highest tower in earth's defense, a spitting image of Gaia with strength to match. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 250,
+       "damageMax": 300,
+       "cooldown": 1.0,
+       "range": 500,
+       "attackType": "siege",
+       "weapon": "artillery",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 100,
+        "half": 250,
+        "quarter": 450,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "acquire",
+      "minRange",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "hC20",
+    "name": "Poison Pool",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.tga",
+    "tooltip": "Poison brings moderate damage, medium range, and medium rate of fire. In addition, they slow units. But the cost of poison doesn't make these the cheapest towers around. Poison Towers do equal damage to all armor types."
+   },
+   "builder": {
+    "id": "oC22",
+    "name": "Alchemist",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hC21",
+     "base": "hgtw",
+     "name": "Envenomed Spike",
+     "gold": 15,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 11,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Light poison tower. Good range, damage, and rate of fire. 4-8 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 5,
+       "damageMax": 8,
+       "cooldown": 1.25,
+       "range": 1000,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1400,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aspo"
+     ],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ]
+    },
+    {
+     "id": "hC27",
+     "base": "hgtw",
+     "name": "Poison Spire",
+     "gold": 60,
+     "lumber": 0,
+     "buildTimeSec": 22,
+     "sellRefund": 45,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The next in the line of Poison. These towers have a slightly longer cooldown, but much higher damage. Also slows units. 20-35 Damage \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 20,
+       "damageMax": 35,
+       "cooldown": 1.0,
+       "range": 1000,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aspo"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "oC56",
+     "base": "owtw",
+     "name": "Sludge Flinger",
+     "gold": 120,
+     "lumber": 0,
+     "buildTimeSec": 55,
+     "sellRefund": 90,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "A breakthrough in Poison results in the Sludge Flinger. With the highest range of all the Poison towers, it can deal it's high damage at a great range, but with slower results. 70-90 damage \n\nAttacks land units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 70,
+       "damageMax": 90,
+       "cooldown": 1.2,
+       "range": 1100,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aspo",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "buildTime",
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "oC73",
+     "base": "owtw",
+     "name": "Grave Marker",
+     "gold": 230,
+     "lumber": 0,
+     "buildTimeSec": 61,
+     "sellRefund": 173,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "While it does nothing special, the Grave Marker is another staple addition to Poison. 270-340 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 270,
+       "damageMax": 340,
+       "cooldown": 1.15,
+       "range": 900,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aspo",
+      "Abds",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "oC74",
+     "base": "owtw",
+     "name": "Gas Chamber",
+     "gold": 390,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 293,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The final interation of Poison is a force to be reckoned with. With, obviously, the highest damage of Poison, and a fast attack speed, this is a very powerful tower. 500-590 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 500,
+       "damageMax": 590,
+       "cooldown": 0.9,
+       "range": 1000,
+       "attackType": "chaos",
+       "weapon": "missile",
+       "projectileSpeed": 1000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Aspo",
+      "Abds",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "eC12",
+    "name": "Stone Sanctuary",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.tga",
+    "tooltip": "Conjure up hunks of stone to assist you. Stone Towers have high damage and low range. Stone Towers sometimes do 2x damage, and do extra damage to fortified armor."
+   },
+   "builder": {
+    "id": "uC13",
+    "name": "Stone Summoner",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "oC14",
+     "base": "owtw",
+     "name": "Pebble Tower",
+     "gold": 10,
+     "lumber": 0,
+     "buildTimeSec": 10,
+     "sellRefund": 7,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Beginning Stone Tower. Moderate damage, 10-25 and does 2x damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 10,
+       "damageMax": 25,
+       "cooldown": 1.07,
+       "range": 400,
+       "attackType": "siege",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "ACct",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon",
+      "a1_projectileSpeed"
+     ]
+    },
+    {
+     "id": "oC35",
+     "base": "owtw",
+     "name": "Rock Blaster",
+     "gold": 40,
+     "lumber": 0,
+     "buildTimeSec": 21,
+     "sellRefund": 30,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Next in the Stone line is the Rock Blaster. This structure has higher damage and range, but attacks a tiny bit slower. 55-100 Damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 55,
+       "damageMax": 105,
+       "cooldown": 1.1,
+       "range": 450,
+       "attackType": "siege",
+       "weapon": "missile",
+       "projectileSpeed": 1600,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "ACct"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "hC53",
+     "base": "hgtw",
+     "name": "Stone Projector",
+     "gold": 100,
+     "lumber": 0,
+     "buildTimeSec": 42,
+     "sellRefund": 75,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "One step for Stone, one giant leap for defense. The Stone Projector attacks a little slower, but it's damage is far higher. 190-250 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 190,
+       "damageMax": 250,
+       "cooldown": 1.2,
+       "range": 400,
+       "attackType": "siege",
+       "weapon": "missile",
+       "projectileSpeed": 1000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "ACct"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "oC26",
+     "base": "owtw",
+     "name": "Faerie Mage",
+     "gold": 200,
+     "lumber": 0,
+     "buildTimeSec": 63,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "This Stone Tower is a welome addition to the stone line. This tower reduces the armor of the attacked unit by 5 and does formitable damage on it's own. 475-550 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 475,
+       "damageMax": 550,
+       "cooldown": 1.1,
+       "range": 500,
+       "attackType": "siege",
+       "weapon": "missile",
+       "projectileSpeed": 1440,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "ACct",
+      "Aspi",
+      "Afae"
+     ],
+     "scriptEffect": {
+      "text": "0.5s after attack: casts faerie fire on target",
+      "scriptLine": 2457
+     },
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "oC67",
+     "base": "owtw",
+     "name": "Paralyzer",
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 263,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "At first sight, the Paralyzer looks like one of those crappy towers. It doesn't kill units, but rather leaves them with ten hit points. Doesn't work on bosses. 1-1 damage +Leaves target with 10 hp \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 1,
+       "damageMax": 1,
+       "cooldown": 5.0,
+       "range": 500,
+       "attackType": "siege",
+       "weapon": "missile",
+       "projectileSpeed": 800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "scriptEffect": {
+      "text": "on attack: target HP set to 11 (not waves 10/20/30)",
+      "scriptLine": 2489
+     },
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "oC09",
+    "name": "Power Plant",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.blp",
+    "tooltip": "The Power Plant trains electricity to do your bidding. Electric Towers have a fast attack and cooldown, but low damage. Electricity does extra damage to light armored units."
+   },
+   "builder": {
+    "id": "eC10",
+    "name": "Spark",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hC11",
+     "base": "hgtw",
+     "name": "Shock Tower",
+     "gold": 10,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 7,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Light electric tower. Does light damage in moderate range. Attacks extremely fast. 4 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 7,
+       "damageMax": 7,
+       "cooldown": 0.6,
+       "range": 900,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ]
+    },
+    {
+     "id": "oC18",
+     "base": "owtw",
+     "name": "Storm Caller",
+     "gold": 40,
+     "lumber": 0,
+     "buildTimeSec": 23,
+     "sellRefund": 30,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The Storm Caller is a large advance in the Electric line. It's damage is much higher, but it's range slightly lower. 30 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 30,
+       "damageMax": 30,
+       "cooldown": 0.8,
+       "range": 500,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Alit",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "hC36",
+     "base": "hgtw",
+     "name": "Chain Lightning Caster",
+     "gold": 100,
+     "lumber": 0,
+     "buildTimeSec": 30,
+     "sellRefund": 75,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "This may not do much physical damage, but it nails many enemies with it's chain lightning attack. Very short range and medium cooldown. 1 standard damage + Chain Lightning \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 2,
+       "damageMax": 2,
+       "cooldown": 1.0,
+       "range": 400,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl",
+      "ACcl"
+     ],
+     "scriptEffect": {
+      "text": "on attack: casts chain lightning on target, mana refilled to 100%",
+      "scriptLine": 2236
+     },
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "oC60",
+     "base": "owtw",
+     "name": "Thunder Rod",
+     "gold": 200,
+     "lumber": 0,
+     "buildTimeSec": 62,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "A truly helpful Tower for any situation, the Thunder Rod does basically no base damage. It removes 25% of any opponents current health. Doesn't work on bosses. 1-1 damage +25% enemy hp \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 1,
+       "damageMax": 1,
+       "cooldown": 2.0,
+       "range": 350,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "scriptEffect": {
+      "text": "on attack: every creep in an 800x800 square centred on the tower is set to 75% of current HP (not waves 10/20/30)",
+      "scriptLine": 2355
+     },
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "abilities",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "oC68",
+     "base": "owtw",
+     "name": "Battery",
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 50,
+     "sellRefund": 263,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The last in the line of Electricity does the entire element justice. It has the longest range, highest damage, and shortest cooldown of all electric towers. 150-200 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 2,
+       "damageMin": 401,
+       "damageMax": 401,
+       "cooldown": 0,
+       "range": 999,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 1600,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "note": "cooldown is 0 in stock slot-2 data and unset by the map: effective rate UNKNOWN"
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "disabledWeaponSlots": [
+      1
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a2_cooldown"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "hC06",
+    "name": "Tech Center",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.blp",
+    "tooltip": "Build a Tech Center to build towers equipped with human technology. Tech towers have long range and moderate damage, but long cooldowns. Tech Towers do extra damage to heavy armor, and reduced to fortified and light."
+   },
+   "builder": {
+    "id": "hC07",
+    "name": "Scientist",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hC66",
+     "base": "hgtw",
+     "name": "Enhanced Arrow Tower",
+     "gold": 7,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 5,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Light technology tower. Has a long range and decent damage. 3-7 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 3,
+       "damageMax": 7,
+       "cooldown": 1.8,
+       "range": 1500,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_sides",
+      "a1_type",
+      "a1_weapon",
+      "a1_projectileSpeed"
+     ]
+    },
+    {
+     "id": "hC08",
+     "base": "hhou",
+     "name": "Sniper Post",
+     "gold": 30,
+     "lumber": 0,
+     "buildTimeSec": 22,
+     "sellRefund": 23,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Second Tech Tower. The Sniper Post has even longer range, and a slightly shorter cooldown. 28-34 damage \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 28,
+       "damageMax": 34,
+       "cooldown": 1.75,
+       "range": 1600,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 1600,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "abilities",
+      "pathTex",
+      "minRange"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "hC54",
+     "base": "hctw",
+     "name": "V2 Rocket Launcher",
+     "gold": 80,
+     "lumber": 0,
+     "buildTimeSec": 46,
+     "sellRefund": 75,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Alas, Human Tech will never stop. The V2 Rocket launcher has a higher range and far greater damage, but reloading takes time, so the cooldown's a big greater. 100-130 damage \n\nAttacks land units and trees.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 100,
+       "damageMax": 130,
+       "cooldown": 2.5,
+       "range": 1800,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 1000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "a1_dice",
+      "a1_cooldown"
+     ],
+     "hp": 2000
+    },
+    {
+     "id": "hC55",
+     "base": "hgtw",
+     "name": "Ion Cannon Center",
+     "gold": 170,
+     "lumber": 0,
+     "buildTimeSec": 50,
+     "sellRefund": 180,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "A great addition to any Tech defense, the Ion Cannon Center does a LOT of damage at enormous range. The cooldown, is, of course, greater as well. 300-375 damage +500 damage on impact \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 300,
+       "damageMax": 375,
+       "cooldown": 3.0,
+       "range": 3000,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "scriptEffect": {
+      "text": "on attack: target loses 500 extra HP if its HP > 500",
+      "scriptLine": 2285
+     },
+     "inheritedFromStock127a": [
+      "buildTime",
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_type",
+      "a1_weapon"
+     ],
+     "hp": 2500
+    },
+    {
+     "id": "hC59",
+     "base": "hhou",
+     "name": "Nuclear Missile Silo",
+     "gold": 310,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 233,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The ultimate in Tech towers, conviently disguised as a simple Orc building. The tower has insane range and very high damage. 902-1000 damage. \n\nAttacks land and air units",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 902,
+       "damageMax": 1000,
+       "cooldown": 6.0,
+       "range": 7500,
+       "attackType": "pierce",
+       "weapon": "missile",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "abilities",
+      "pathTex",
+      "minRange"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "hC01",
+    "name": "Forge of Fire",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.tga",
+    "tooltip": "Allows you to summon the powers of fire to aid you. Fire towers have moderate damage and splash damage. Fire Towers do extra damage to Heavy Armor, but reduced to Fortified and Light."
+   },
+   "builder": {
+    "id": "nC03",
+    "name": "Fire Minion",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "hC02",
+     "base": "hgtw",
+     "name": "Flare Tower",
+     "gold": 10,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 7,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Light fire tower, does light damage. 3-8 damage, and light splash damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 3,
+       "damageMax": 8,
+       "cooldown": 1.0,
+       "range": 700,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 1800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 5,
+        "half": 10,
+        "quarter": 25,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_range",
+      "a1_type",
+      "a1_projectileSpeed",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ]
+    },
+    {
+     "id": "oC19",
+     "base": "owtw",
+     "name": "Flame Dancer",
+     "gold": 45,
+     "lumber": 0,
+     "buildTimeSec": 18,
+     "sellRefund": 34,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Medium fire tower. Has greater splash damage and attacks fairly quickly. 20-50 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 20,
+       "damageMax": 50,
+       "cooldown": 0.9,
+       "range": 800,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 950,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 15,
+        "half": 30,
+        "quarter": 45,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_range",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "oC58",
+     "base": "owtw",
+     "name": "Meteor Watcher",
+     "gold": 95,
+     "lumber": 0,
+     "buildTimeSec": 32,
+     "sellRefund": 71,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The third iteration of the Flame line. While the damage is greater, the splash from the meteor is large. 75-100 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 75,
+       "damageMax": 100,
+       "cooldown": 1.2,
+       "range": 900,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 5000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 45,
+        "half": 100,
+        "quarter": 200,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 1500
+    },
+    {
+     "id": "oC64",
+     "base": "owtw",
+     "name": "Blast Furnace",
+     "gold": 200,
+     "lumber": 0,
+     "buildTimeSec": 61,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "First, the most noticable difference in the Blast Furnace is the splash damage, it's nearly double the Meteor Watcher. An excellent addition to any defense. 225-250 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 225,
+       "damageMax": 250,
+       "cooldown": 1.15,
+       "range": 800,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 90,
+        "half": 200,
+        "quarter": 400,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_range",
+      "a1_type",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "oC65",
+     "base": "owtw",
+     "name": "Flame Staff",
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 263,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "At the height of all the fiery things looms the Flame Staff. It seems to have learned a trick from Electirc Towers, it's very fast, but it has lowish splash and damage. 100-150 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 2,
+       "damageMin": 100,
+       "damageMax": 150,
+       "cooldown": 0,
+       "range": 700,
+       "attackType": "pierce",
+       "weapon": "msplash",
+       "projectileSpeed": 1100,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 50,
+        "half": 100,
+        "quarter": 150,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       },
+       "note": "cooldown is 0 in stock slot-2 data and unset by the map: effective rate UNKNOWN"
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "disabledWeaponSlots": [
+      1
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a2_cooldown",
+      "a2_halfFactor",
+      "a2_quarterFactor"
+     ],
+     "hp": 6000
+    }
+   ]
+  },
+  {
+   "elementBuilding": {
+    "id": "eC23",
+    "name": "Ice Freezer",
+    "lumber": 1,
+    "gold": 0,
+    "buildTimeSec": 5,
+    "pathTex": "PathTextures\\8x8SimpleSolid.tga",
+    "tooltip": "Creates Ice to fight on your side. Ice Towers slow enemy units, as well as having a nice rate of fire, but somwhat low range. Ice Towers have a high minimum damage. Ice Towers do extra damage to light armor, and reduced to fortified"
+   },
+   "builder": {
+    "id": "oC25",
+    "name": "Ice Former",
+    "gold": 0,
+    "trainTimeSec": 1,
+    "speed": 400,
+    "moveType": "fly"
+   },
+   "towers": [
+    {
+     "id": "oC24",
+     "base": "owtw",
+     "name": "Icicle Tosser",
+     "gold": 10,
+     "lumber": 0,
+     "buildTimeSec": 5,
+     "sellRefund": 7,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Basic Ice Structure. Decent rate of fire, good minimum damage, slows enemies. 6 damage \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 6,
+       "damageMax": 6,
+       "cooldown": 1.1,
+       "range": 700,
+       "attackType": "normal",
+       "weapon": "msplash",
+       "projectileSpeed": 1250,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 5,
+        "half": 10,
+        "quarter": 15,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afrb",
+      "Abds"
+     ],
+     "inheritedFromStock127a": [
+      "hp",
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ]
+    },
+    {
+     "id": "hC34",
+     "base": "hctw",
+     "name": "Snowball Launcher",
+     "gold": 40,
+     "lumber": 0,
+     "buildTimeSec": 23,
+     "sellRefund": 30,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The next step up in snow defense, the snowball launcher has far higher damage, and fires further. It attacks faster, too. 26 damage \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 26,
+       "damageMax": 26,
+       "cooldown": 1.0,
+       "range": 800,
+       "attackType": "normal",
+       "weapon": "msplash",
+       "projectileSpeed": 800,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 35,
+        "half": 55,
+        "quarter": 75,
+        "halfFactor": 0.5,
+        "quarterFactor": 0.1,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afrb"
+     ],
+     "inheritedFromStock127a": [
+      "pathTex",
+      "acquire",
+      "a1_dice",
+      "a1_range",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 1000
+    },
+    {
+     "id": "oC37",
+     "base": "owtw",
+     "name": "Blizzard Master",
+     "gold": 100,
+     "lumber": 0,
+     "buildTimeSec": 41,
+     "sellRefund": 75,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "Ice just improved again. The Blizzard Master is a expensive, but worthwhile investment. 80-90 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 80,
+       "damageMax": 90,
+       "cooldown": 1.2,
+       "range": 800,
+       "attackType": "normal",
+       "weapon": "msplash",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 30,
+        "half": 45,
+        "quarter": 60,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afrb"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "minRange",
+      "a1_dice",
+      "a1_range",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 2500
+    },
+    {
+     "id": "oC61",
+     "base": "owtw",
+     "name": "Water Sprayer",
+     "gold": 200,
+     "lumber": 0,
+     "buildTimeSec": 63,
+     "sellRefund": 150,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "An interesting addition to the Ice tree is the Water Sprayer. It does small amounts of damage and attacks very slow, but it immobilizing the target permanantly. Doesn't work on bosses. 50-50 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 50,
+       "damageMax": 50,
+       "cooldown": 5.0,
+       "range": 750,
+       "attackType": "normal",
+       "weapon": "missile",
+       "projectileSpeed": 1250,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Abds",
+      "Arbr",
+      "Aspi"
+     ],
+     "scriptEffect": {
+      "text": "0.66s after attack starts: target is paused (no unpause exists in the trigger); 3s later tower is ordered to stop (not waves 10/20/30)",
+      "scriptLine": 2387
+     },
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "abilities",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_weapon"
+     ],
+     "hp": 4500
+    },
+    {
+     "id": "oC62",
+     "base": "owtw",
+     "name": "Nova Creator",
+     "gold": 350,
+     "lumber": 0,
+     "buildTimeSec": 90,
+     "sellRefund": 263,
+     "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+     "requires": [],
+     "tooltip": "The final defense for Ice will more than do a good job. While it has no special abilities, it does a large payload of damage. 700-700 damage. \n\nAttacks land and air units.",
+     "attacks": [
+      {
+       "slot": 1,
+       "damageMin": 700,
+       "damageMax": 700,
+       "cooldown": 1.0,
+       "range": 775,
+       "attackType": "normal",
+       "weapon": "msplash",
+       "projectileSpeed": 10000,
+       "targets": [
+        "air",
+        "enemies",
+        "ground"
+       ],
+       "hitsAir": true,
+       "hitsGround": true,
+       "splash": {
+        "full": 15,
+        "half": 25,
+        "quarter": 35,
+        "halfFactor": 0,
+        "quarterFactor": 0,
+        "targets": [
+         "air",
+         "enemies",
+         "ground"
+        ]
+       }
+      }
+     ],
+     "footprintCells64": [
+      2,
+      2
+     ],
+     "abilities": [
+      "Afrb",
+      "Abds",
+      "Aspi"
+     ],
+     "inheritedFromStock127a": [
+      "weaponsEnabled",
+      "pathTex",
+      "acquire",
+      "minRange",
+      "a1_dice",
+      "a1_halfFactor",
+      "a1_quarterFactor"
+     ],
+     "hp": 6000
+    }
+   ]
+  }
+ ],
+ "builtDirectlyByElementChooser": [
+  {
+   "id": "hC63",
+   "base": "hgtw",
+   "name": "Laser Cannon",
+   "gold": 750,
+   "lumber": 1,
+   "buildTimeSec": 120,
+   "sellRefund": 100,
+   "footprintTexture": "PathTextures\\4x4SimpleSolid.tga",
+   "requires": [],
+   "tooltip": "This tower puts the Z in Laser. (Wait...) This tower has the strengths of all the elements and the weaknesses of none. It takes two minutes to build. 250-250 damage. \n\nAttacks land and air units.",
+   "attacks": [
+    {
+     "slot": 2,
+     "damageMin": 500,
+     "damageMax": 500,
+     "cooldown": 0,
+     "range": 10000,
+     "attackType": "chaos",
+     "weapon": "msplash",
+     "projectileSpeed": 1400,
+     "targets": [
+      "air",
+      "enemies",
+      "ground"
+     ],
+     "hitsAir": true,
+     "hitsGround": true,
+     "splash": {
+      "full": 0,
+      "half": 0,
+      "quarter": 0,
+      "halfFactor": 0,
+      "quarterFactor": 0,
+      "targets": [
+       "air",
+       "enemies",
+       "hero"
+      ]
+     },
+     "note": "cooldown is 0 in stock slot-2 data and unset by the map: effective rate UNKNOWN"
+    }
+   ],
+   "footprintCells64": [
+    2,
+    2
+   ],
+   "disabledWeaponSlots": [
+    1
+   ],
+   "abilities": [
+    "ACct",
+    "Aspo",
+    "Afrb"
+   ],
+   "inheritedFromStock127a": [
+    "sellRefund",
+    "pathTex",
+    "minRange",
+    "a2_cooldown",
+    "a2_splashFull",
+    "a2_splashHalf",
+    "a2_splashQuarter",
+    "a2_halfFactor",
+    "a2_quarterFactor"
+   ],
+   "forbiddenForPlayers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "preplaced": [],
+ "stockAbilityDefaults127a": {
+  "ACcl": {
+   "_code": "AOcl",
+   "area": "{500.0,0.0,0.0,0.0}",
+   "cool": "{9.0,0.0,0.0,0.0}",
+   "cost": "{120,0,0,0}",
+   "dataa": "{100.0,0.0,0.0,0.0}",
+   "datab": "{4,0,0,0}",
+   "datac": "{0.25,0.0,0.0,0.0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{700.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,enemy,neutral,organic\",\"\",\"\",\"\"}"
+  },
+  "ACct": {
+   "_code": "AOcr",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dataa": "{20.0,0.0,0.0,0.0}",
+   "datab": "{2.0,0.0,0.0,0.0}",
+   "datac": "{0.0,0.0,0.0,0.0}",
+   "datad": "{0.0,0.0,0.0,0.0}",
+   "datae": "{0,0,0,0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,enemy,neutral\",\"\",\"\",\"\"}"
+  },
+  "ACff": {
+   "_code": "Afae",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{8.0,0.0,0.0,0.0}",
+   "cost": "{45,0,0,0}",
+   "dataa": "{4,0,0,0}",
+   "datab": "{0,0,0,0}",
+   "dur": "{30.0,0.0,0.0,0.0}",
+   "herodur": "{15.0,0.0,0.0,0.0}",
+   "rng": "{700.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,enemy,neutral\",\"\",\"\",\"\"}"
+  },
+  "Abds": {
+   "_code": "Abli",
+   "area": "{768.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dataa": "{64.0,0.0,0.0,0.0}",
+   "datab": "{0,0,0,0}",
+   "dur": "{0.08,0.0,0.0,0.0}",
+   "herodur": "{0.08,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"\",\"\",\"\",\"\"}"
+  },
+  "Aenr": {
+   "_code": "AEer",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{8.0,0.0,0.0,0.0}",
+   "cost": "{75,0,0,0}",
+   "dataa": "{10.0,0.0,0.0,0.0}",
+   "dur": "{10.0,0.0,0.0,0.0}",
+   "herodur": "{3.0,0.0,0.0,0.0}",
+   "rng": "{800.0,0.0,0.0,0.0}",
+   "targs": "{\"ground,enemy,neutral,nonhero,organic\",\"\",\"\",\"\"}"
+  },
+  "Afae": {
+   "_code": "Afae",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{1.0,0.0,0.0,0.0}",
+   "cost": "{45,0,0,0}",
+   "dataa": "{4,0,0,0}",
+   "datab": "{0,0,0,0}",
+   "dur": "{90.0,0.0,0.0,0.0}",
+   "herodur": "{60.0,0.0,0.0,0.0}",
+   "rng": "{700.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,enemy,neutral\",\"\",\"\",\"\"}"
+  },
+  "Afrb": {
+   "_code": "Afrb",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dur": "{10.0,0.0,0.0,0.0}",
+   "herodur": "{10.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground\",\"\",\"\",\"\"}"
+  },
+  "Alit": {
+   "_code": "Alit",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dataa": "{0.25,0.0,0.0,0.0}",
+   "datab": "{0.25,0.0,0.0,0.0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,structure,ward,item,debris\",\"\",\"\",\"\"}"
+  },
+  "Amgl": {
+   "_code": "Amgl",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"\",\"\",\"\",\"\"}"
+  },
+  "Arbr": {
+   "_code": "Arbr",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"\",\"\",\"\",\"\"}"
+  },
+  "Aspi": {
+   "_code": "Aspi",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"enemy\",\"\",\"\",\"\"}"
+  },
+  "Aspo": {
+   "_code": "Aspo",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dataa": "{4.0,0.0,0.0,0.0}",
+   "datab": "{0.5,0.0,0.0,0.0}",
+   "datac": "{0.25,0.0,0.0,0.0}",
+   "datad": "{1,0,0,0}",
+   "dur": "{5.0,0.0,0.0,0.0}",
+   "herodur": "{1.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"air,ground,organic\",\"\",\"\",\"\"}"
+  },
+  "Avul": {
+   "_code": "Avul",
+   "area": "{0.0,0.0,0.0,0.0}",
+   "cool": "{0.0,0.0,0.0,0.0}",
+   "cost": "{0,0,0,0}",
+   "dur": "{0.0,0.0,0.0,0.0}",
+   "herodur": "{0.0,0.0,0.0,0.0}",
+   "rng": "{0.0,0.0,0.0,0.0}",
+   "targs": "{\"\",\"\",\"\",\"\"}"
+  }
+ }
+}

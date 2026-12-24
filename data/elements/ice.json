@@ -1,0 +1,216 @@
+{
+ "id": "ice",
+ "name": "Ice Freezer",
+ "builder": "Ice Former",
+ "description": "Creates Ice to fight on your side. Ice Towers slow enemy units, as well as having a nice rate of fire, but somwhat low range. Ice Towers have a high minimum damage. Ice Towers do extra damage to light armor, and reduced to fortified",
+ "towers": [
+  {
+   "id": "icicle-tosser",
+   "name": "Icicle Tosser",
+   "description": "Basic Ice Structure. Decent rate of fire, good minimum damage, slows enemies. 6 damage \n\nAttacks land and air units.",
+   "gold": 10,
+   "sell": 7,
+   "buildTime": 5,
+   "hp": 500,
+   "attack": {
+    "damage": [
+     6,
+     6
+    ],
+    "cooldown": 1.1,
+    "range": 10.9375,
+    "type": "normal",
+    "projectileSpeed": 19.5313,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.0781,
+     "half": 0.1563,
+     "quarter": 0.2344,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [
+    {
+     "kind": "slow"
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "hp",
+    "weaponsEnabled",
+    "pathTex",
+    "minRange",
+    "a1_dice",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "snowball-launcher",
+   "name": "Snowball Launcher",
+   "description": "The next step up in snow defense, the snowball launcher has far higher damage, and fires further. It attacks faster, too. 26 damage \n\nAttacks land and air units.",
+   "gold": 40,
+   "sell": 30,
+   "buildTime": 23,
+   "hp": 1000,
+   "attack": {
+    "damage": [
+     26,
+     26
+    ],
+    "cooldown": 1,
+    "range": 12.5,
+    "type": "normal",
+    "projectileSpeed": 12.5,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.5469,
+     "half": 0.8594,
+     "quarter": 1.1719,
+     "halfFactor": 0.5,
+     "quarterFactor": 0.1
+    }
+   },
+   "effects": [
+    {
+     "kind": "slow"
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "pathTex",
+    "acquire",
+    "a1_dice",
+    "a1_range",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "blizzard-master",
+   "name": "Blizzard Master",
+   "description": "Ice just improved again. The Blizzard Master is a expensive, but worthwhile investment. 80-90 damage. \n\nAttacks land and air units.",
+   "gold": 100,
+   "sell": 75,
+   "buildTime": 41,
+   "hp": 2500,
+   "attack": {
+    "damage": [
+     80,
+     90
+    ],
+    "cooldown": 1.2,
+    "range": 12.5,
+    "type": "normal",
+    "projectileSpeed": 156.25,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.4688,
+     "half": 0.7031,
+     "quarter": 0.9375,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [
+    {
+     "kind": "slow"
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "pathTex",
+    "minRange",
+    "a1_dice",
+    "a1_range",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  },
+  {
+   "id": "water-sprayer",
+   "name": "Water Sprayer",
+   "description": "An interesting addition to the Ice tree is the Water Sprayer. It does small amounts of damage and attacks very slow, but it immobilizing the target permanantly. Doesn't work on bosses. 50-50 damage. \n\nAttacks land and air units.",
+   "gold": 200,
+   "sell": 150,
+   "buildTime": 63,
+   "hp": 4500,
+   "attack": {
+    "damage": [
+     50,
+     50
+    ],
+    "cooldown": 5,
+    "range": 11.7188,
+    "type": "normal",
+    "projectileSpeed": 19.5313,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [
+    {
+     "kind": "immobilize",
+     "delay": 0.66
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "abilities",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_weapon"
+   ]
+  },
+  {
+   "id": "nova-creator",
+   "name": "Nova Creator",
+   "description": "The final defense for Ice will more than do a good job. While it has no special abilities, it does a large payload of damage. 700-700 damage. \n\nAttacks land and air units.",
+   "gold": 350,
+   "sell": 263,
+   "buildTime": 90,
+   "hp": 6000,
+   "attack": {
+    "damage": [
+     700,
+     700
+    ],
+    "cooldown": 1,
+    "range": 12.1094,
+    "type": "normal",
+    "projectileSpeed": 156.25,
+    "hitsAir": true,
+    "hitsGround": true,
+    "splash": {
+     "full": 0.2344,
+     "half": 0.3906,
+     "quarter": 0.5469,
+     "halfFactor": 0,
+     "quarterFactor": 0
+    }
+   },
+   "effects": [
+    {
+     "kind": "slow"
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "weaponsEnabled",
+    "pathTex",
+    "acquire",
+    "minRange",
+    "a1_dice",
+    "a1_halfFactor",
+    "a1_quarterFactor"
+   ]
+  }
+ ]
+}

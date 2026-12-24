@@ -1,0 +1,128 @@
+[
+ {
+  "wave": 1,
+  "id": "scout",
+  "name": "Scout",
+  "countPerSpawn": 20,
+  "hp": 15,
+  "hpRegen": 0,
+  "armor": 0,
+  "armorType": "medium",
+  "speed": 3.125,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 14,
+  "inherited": [
+   "armor",
+   "armorType",
+   "moveType",
+   "level",
+   "food"
+  ]
+ },
+ {
+  "wave": 2,
+  "id": "engineer",
+  "name": "Engineer",
+  "countPerSpawn": 20,
+  "hp": 60,
+  "hpRegen": 0,
+  "armor": 0,
+  "armorType": "medium",
+  "speed": 3.5938,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 16,
+  "inherited": [
+   "armor",
+   "armorType",
+   "moveType",
+   "level",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 3,
+  "id": "night-ranger",
+  "name": "Night Ranger",
+  "countPerSpawn": 20,
+  "hp": 115,
+  "hpRegen": 0,
+  "armor": 2,
+  "armorType": "medium",
+  "speed": 4.0625,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 18,
+  "inherited": [
+   "armorType",
+   "moveType",
+   "food"
+  ]
+ },
+ {
+  "wave": 4,
+  "id": "barbarian",
+  "name": "Barbarian",
+  "countPerSpawn": 20,
+  "hp": 150,
+  "hpRegen": 0,
+  "armor": 2,
+  "armorType": "heavy",
+  "speed": 4.2188,
+  "air": false,
+  "boss": false,
+  "bounty": [
+   1,
+   1
+  ],
+  "clearBonus": 20,
+  "inherited": [
+   "armor",
+   "speed",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ },
+ {
+  "wave": 5,
+  "id": "baby-dragon",
+  "name": "Baby Dragon",
+  "countPerSpawn": 15,
+  "hp": 135,
+  "hpRegen": 0.5,
+  "armor": 1,
+  "armorType": "heavy",
+  "speed": 5.4688,
+  "air": true,
+  "boss": false,
+  "bounty": [
+   2,
+   2
+  ],
+  "clearBonus": 22,
+  "inherited": [
+   "hpRegen",
+   "armor",
+   "armorType",
+   "speed",
+   "moveType",
+   "food",
+   "abilities"
+  ]
+ }
+]

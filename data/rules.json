@@ -1,0 +1,21 @@
+{
+  "tickRate": 20,
+  "snapshotRate": 10,
+  "startGold": 30,
+  "sellTime": 1,
+  "firstWaveDelay": 60,
+  "waveDelay": 30,
+  "defendersPerLane": 3,
+  "difficulties": { "easy": 40, "normal": 20, "hard": 10, "perfection": 1 },
+  "defaultDifficulty": "normal",
+  "armorFactor": 0.06,
+  "maxCreepSpeed": 6.25,
+  "slow": { "move": 0.5, "duration": 10 },
+  "damageTable": {
+    "normal": { "light": 1.5, "medium": 1, "heavy": 1, "fortified": 0.5, "hero": 1, "unarmored": 1 },
+    "pierce": { "light": 0.75, "medium": 1, "heavy": 1.5, "fortified": 0.35, "hero": 0.5, "unarmored": 1.5 },
+    "siege": { "light": 0.5, "medium": 1, "heavy": 1, "fortified": 1.5, "hero": 0.5, "unarmored": 1.5 },
+    "chaos": { "light": 1, "medium": 1, "heavy": 1, "fortified": 1, "hero": 1, "unarmored": 1 }
+  },
+  "blockedCreep": { "damage": 100, "cooldown": 1, "reorderDelay": 1 }
+}

@@ -1,0 +1,164 @@
+{
+ "id": "tech",
+ "name": "Tech Center",
+ "builder": "Scientist",
+ "description": "Build a Tech Center to build towers equipped with human technology. Tech towers have long range and moderate damage, but long cooldowns. Tech Towers do extra damage to heavy armor, and reduced to fortified and light.",
+ "towers": [
+  {
+   "id": "enhanced-arrow-tower",
+   "name": "Enhanced Arrow Tower",
+   "description": "Light technology tower. Has a long range and decent damage. 3-7 damage. \n\nAttacks land and air units.",
+   "gold": 7,
+   "sell": 5,
+   "buildTime": 5,
+   "hp": 500,
+   "attack": {
+    "damage": [
+     3,
+     7
+    ],
+    "cooldown": 1.8,
+    "range": 23.4375,
+    "type": "pierce",
+    "projectileSpeed": 28.125,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "hp",
+    "weaponsEnabled",
+    "pathTex",
+    "minRange",
+    "a1_dice",
+    "a1_sides",
+    "a1_type",
+    "a1_weapon",
+    "a1_projectileSpeed"
+   ]
+  },
+  {
+   "id": "sniper-post",
+   "name": "Sniper Post",
+   "description": "Second Tech Tower. The Sniper Post has even longer range, and a slightly shorter cooldown. 28-34 damage \n\nAttacks land and air units.",
+   "gold": 30,
+   "sell": 23,
+   "buildTime": 22,
+   "hp": 1000,
+   "attack": {
+    "damage": [
+     28,
+     34
+    ],
+    "cooldown": 1.75,
+    "range": 25,
+    "type": "pierce",
+    "projectileSpeed": 25,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "abilities",
+    "pathTex",
+    "minRange"
+   ]
+  },
+  {
+   "id": "v2-rocket-launcher",
+   "name": "V2 Rocket Launcher",
+   "description": "Alas, Human Tech will never stop. The V2 Rocket launcher has a higher range and far greater damage, but reloading takes time, so the cooldown's a big greater. 100-130 damage \n\nAttacks land units and trees.",
+   "gold": 80,
+   "sell": 75,
+   "buildTime": 46,
+   "hp": 2000,
+   "attack": {
+    "damage": [
+     100,
+     130
+    ],
+    "cooldown": 2.5,
+    "range": 28.125,
+    "type": "pierce",
+    "projectileSpeed": 15.625,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "pathTex",
+    "a1_dice",
+    "a1_cooldown"
+   ]
+  },
+  {
+   "id": "ion-cannon-center",
+   "name": "Ion Cannon Center",
+   "description": "A great addition to any Tech defense, the Ion Cannon Center does a LOT of damage at enormous range. The cooldown, is, of course, greater as well. 300-375 damage +500 damage on impact \n\nAttacks land and air units.",
+   "gold": 170,
+   "sell": 180,
+   "buildTime": 50,
+   "hp": 2500,
+   "attack": {
+    "damage": [
+     300,
+     375
+    ],
+    "cooldown": 3,
+    "range": 46.875,
+    "type": "pierce",
+    "projectileSpeed": 156.25,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [
+    {
+     "kind": "bonus-damage",
+     "minHp": 500,
+     "damage": 500
+    }
+   ],
+   "assumed": [],
+   "inherited": [
+    "buildTime",
+    "weaponsEnabled",
+    "pathTex",
+    "minRange",
+    "a1_dice",
+    "a1_type",
+    "a1_weapon"
+   ]
+  },
+  {
+   "id": "nuclear-missile-silo",
+   "name": "Nuclear Missile Silo",
+   "description": "The ultimate in Tech towers, conviently disguised as a simple Orc building. The tower has insane range and very high damage. 902-1000 damage. \n\nAttacks land and air units",
+   "gold": 310,
+   "sell": 233,
+   "buildTime": 90,
+   "hp": 6000,
+   "attack": {
+    "damage": [
+     902,
+     1000
+    ],
+    "cooldown": 6,
+    "range": 117.1875,
+    "type": "pierce",
+    "projectileSpeed": 156.25,
+    "hitsAir": true,
+    "hitsGround": true
+   },
+   "effects": [],
+   "assumed": [],
+   "inherited": [
+    "abilities",
+    "pathTex",
+    "minRange"
+   ]
+  }
+ ]
+}

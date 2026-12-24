@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+__pycache__/
+# Third-party map files and raw extracts: local reference only
+research/map/
+research/extracted/
